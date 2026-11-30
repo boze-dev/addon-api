@@ -28,13 +28,18 @@ jobs:
         env:
           SSH_KEY: ${{ secrets.SSH_KEY }}
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_HOST_KEY: ${{ secrets.DEPLOY_HOST_KEY }}
           DEPLOY_TARGET: ${{ secrets.DEPLOY_TARGET }}
           SSH_USER: ${{ secrets.SSH_USER }}
         run: |
+          set -e
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-          eval $(ssh-agent -s)
-          echo "$SSH_KEY" | tr -d '\r' | ssh-add - > /dev/null
-          ssh-keyscan -H $DEPLOY_HOST >> ~/.ssh/known_hosts
-          
-          rsync -av --delete build/docs/javadoc/ $SSH_USER@$DEPLOY_HOST:$DEPLOY_TARGET
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          : "${DEPLOY_HOST_KEY:?DEPLOY_HOST_KEY secret is not set}"
+          printf '%s %s\n' "$DEPLOY_HOST" "$DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+          SSH_OPTS=(-i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" -o HostKeyAlgorithms=ssh-ed25519 -o BatchMode=yes)
+
+          rsync -av --delete -e "ssh ${SSH_OPTS[*]}" build/docs/javadoc/ $SSH_USER@$DEPLOY_HOST:$DEPLOY_TARGET
