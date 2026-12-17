@@ -3,7 +3,6 @@ package dev.boze.api.option;
 import com.google.gson.JsonObject;
 import dev.boze.api.client.module.BaseModule;
 import java.util.function.BooleanSupplier;
-import net.minecraft.util.Mth;
 
 /**
  * A numeric option with a low and high value, adjusted using a two-handle range slider.
@@ -48,7 +47,7 @@ public class RangeSliderOption extends Option<double[]> {
         this.min = min;
         this.max = max;
         this.step = step;
-        this.value = new double[]{Mth.clamp(low, min, max), Mth.clamp(high, min, max)};
+        this.value = new double[]{Math.clamp(low, min, max), Math.clamp(high, min, max)};
         this.defaultValue = value.clone();
     }
 
@@ -60,7 +59,7 @@ public class RangeSliderOption extends Option<double[]> {
         this.min = min;
         this.max = max;
         this.step = step;
-        this.value = new double[]{Mth.clamp(low, min, max), Mth.clamp(high, min, max)};
+        this.value = new double[]{Math.clamp(low, min, max), Math.clamp(high, min, max)};
         this.defaultValue = value.clone();
     }
 
@@ -79,7 +78,7 @@ public class RangeSliderOption extends Option<double[]> {
         this.min = min;
         this.max = max;
         this.step = step;
-        this.value = new double[]{Mth.clamp(low, min, max), Mth.clamp(high, min, max)};
+        this.value = new double[]{Math.clamp(low, min, max), Math.clamp(high, min, max)};
         this.defaultValue = value.clone();
     }
 
@@ -103,7 +102,7 @@ public class RangeSliderOption extends Option<double[]> {
      * @return The clamped value
      */
     public double set(int index, double newValue) {
-        return value[index] = Mth.clamp(newValue, min, max);
+        return value[index] = Math.clamp(newValue, min, max);
     }
 
     /**

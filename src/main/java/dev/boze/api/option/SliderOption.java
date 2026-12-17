@@ -3,7 +3,6 @@ package dev.boze.api.option;
 import com.google.gson.JsonObject;
 import dev.boze.api.client.module.BaseModule;
 import java.util.function.BooleanSupplier;
-import net.minecraft.util.Mth;
 
 /**
  * A numeric option that can be adjusted using a slider
@@ -121,7 +120,7 @@ public class SliderOption extends Option<Double> {
 
     @Override
     public Double setValue(Double newValue) {
-        this.value = Mth.clamp(newValue, min, max);
+        this.value = Math.clamp(newValue, min, max);
         return value;
     }
 

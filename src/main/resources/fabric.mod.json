@@ -15,6 +15,6 @@
   "depends": {
     "fabricloader": ">=0.18.0",
     "fabric": "*",
-    "minecraft": "26.3"
+    "minecraft": "26.4"
   }
 }
