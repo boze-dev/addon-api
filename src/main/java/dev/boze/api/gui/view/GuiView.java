@@ -7,6 +7,8 @@ import dev.boze.api.gui.input.GuiMouseEvent;
 import dev.boze.api.gui.input.GuiScrollEvent;
 import dev.boze.api.gui.util.Rect;
 
+import java.util.List;
+
 /**
  * Something that draws and takes input, in GUI-scaled pixels. Input handlers return whether
  * they used the event.
@@ -106,5 +108,20 @@ public interface GuiView {
      */
     default Rect editorArea() {
         return null;
+    }
+
+    /**
+     * Where the view can be clicked and what each spot is, so tools such as Boze's MCP server can click by meaning
+     * instead of by pixels. Optional: without it they only have a screenshot to go by. Read between frames, when a tool
+     * asks for it.
+     * <br>
+     * Report what takes clicks as of the last drawn frame, topmost last, as {@link dev.boze.api.gui.util.Zones} resolves
+     * them. Areas of kind {@link AreaKind#SCROLL} come first. Leave out what cannot be clicked, such as rows scrolled out
+     * of their list or covered by something else. Open editors report their own areas, so a view does not list theirs.
+     *
+     * @return The areas, empty by default
+     */
+    default List<GuiArea> clickableAreas() {
+        return List.of();
     }
 }
